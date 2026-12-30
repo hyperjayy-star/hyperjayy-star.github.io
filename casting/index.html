@@ -8,4 +8,219 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="JO. monogram">
 <meta name="twitter:card" content="summary_large_image">
-</head><body class="casting-page"><header class="nav"><a class="mark" href="../index.html">JO<span>.</span></a><a class="toplink" href="../index.html#work">Full portfolio</a><a class="toplink" href="mailto:contact@jaidenortiz.com">Contact</a></header><div class="tap-message"><strong>CASTING ROOM</strong> / Swipe or tap the card to explore</div><section id="casting" class="casting"><div class="section-title"><div><span class="eyebrow">05 / CASTING</span><h2>The <span class="serif">card.</span></h2></div><a class="textlink" href="../index.html#work">Portfolio</a></div><div class="cast-layout"><div class="card-view"><img tabindex="0" id="cardImage" src="../assets/comp-front.jpg" alt="Original comp card front"><a class="comp-zoom" id="compZoom" href="../assets/comp-front.jpg" target="_blank">Open card image</a><div class="card-controls"><button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button><button data-side="full" aria-pressed="false">Full</button></div></div><div class="cast-details"><span class="eyebrow">MODEL PROFILE / LA · NY</span><h3>Jaiden<br>Ortiz.</h3><div class="measurements"><div><span>Height</span><strong>5′11″ <small class="metric">/ 180 cm</small></strong></div><div><span>Chest</span><strong>37″ <small class="metric">/ 94 cm</small></strong></div><div><span>Waist</span><strong>30″ <small class="metric">/ 76 cm</small></strong></div><div><span>Inseam</span><strong>31″ <small class="metric">/ 79 cm</small></strong></div><div><span>Neck</span><strong>15″ <small class="metric">/ 38 cm</small></strong></div><div><span>Suit</span><strong>36R</strong></div><div><span>Shoe</span><strong>10.5 US</strong></div><div><span>Hair</span><strong>Brown</strong></div><div><span>Eyes</span><strong>Dark brown</strong></div></div><a class="cast-action" href="../assets/comp-full.jpg" download="Jaiden-Ortiz-Comp-Card.jpg">Download comp card <span>↓</span></a><a class="cast-action secondary" href="mailto:contact@jaidenortiz.com">Booking inquiry </a><div class="cast-agent"><a href="tel:+17186077079">Call</a> · <a href="https://www.instagram.com/jaidenn_n/">Instagram</a></div></div></div><div class="casting-digitals"><span class="eyebrow">CURRENT DIGITALS</span><div><a href="../assets/53.webp"><img src="../assets/53.webp" alt="Clothed digital" loading="lazy"></a><a href="../assets/54.webp"><img src="../assets/54.webp" alt="Front-facing digital" loading="lazy"></a></div></div></section><footer><div class="footer-bottom"><a href="../index.html">Home</a><a href="https://www.instagram.com/jaidenn_n/">Instagram</a><a href="mailto:contact@jaidenortiz.com">Email</a></div></footer><script>const sides=['front','back','full'];let current=0;const photo=document.getElementById('cardImage'),buttons=[...document.querySelectorAll('[data-side]')];function show(i){current=(i+3)%3;photo.src='../assets/comp-'+sides[current]+'.jpg';photo.alt='Original comp card '+sides[current];document.getElementById('compZoom').href=photo.src;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===current?'true':'false'))}buttons.forEach((b,i)=>b.onclick=()=>show(i));let x=0,moved=false;photo.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;moved=false},{passive:true});photo.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>45){moved=true;show(current+(dx<0?1:-1))}},{passive:true});photo.onclick=()=>{if(!moved)show(current+1);moved=false};photo.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='Enter')show(current+1);if(e.key==='ArrowLeft')show(current-1)};</script></body></html>
+<style>
+/* The October casting entrance, scoped to the reveal so the current site stays intact. */
+body.casting-motion-active{overflow:hidden}
+#castingMotion[hidden]{display:none!important}
+#castingMotion{position:fixed;inset:0;z-index:10000;overflow:hidden;background:#080808;color:#f4f1ea;opacity:1;transition:opacity .32s ease;isolation:isolate;touch-action:none}
+#castingMotion.casting-motion-exit{opacity:0;pointer-events:none}
+#castingMotion .motion-intro{position:absolute;inset:0;display:grid;place-items:center;background:#080808;z-index:2;transition:opacity .55s ease,visibility .55s ease}
+#castingMotion .motion-intro.is-done{opacity:0;visibility:hidden;pointer-events:none}
+#castingMotion .motion-intro-inner{text-align:center;transform:translateY(8px)}
+#castingMotion.is-playing .motion-intro-inner{animation:castingIntroRise .8s cubic-bezier(.2,.7,.2,1) both}
+#castingMotion .motion-name{font-family:Georgia,serif;font-size:clamp(54px,10vw,150px);font-weight:400;letter-spacing:-.065em;line-height:.82;margin:0;color:#f4f1ea}
+#castingMotion .motion-sub{margin-top:20px;font-size:10px;letter-spacing:.32em;color:#9c9891}
+@keyframes castingIntroRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(8px)}}
+#castingMotion .motion-deck{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#1b1b1b 0,#101010 43%,#080808 74%);perspective:1600px;overflow:hidden}
+#castingMotion:not(.is-nfc) .motion-deck,#castingMotion:not(.is-nfc) .motion-chrome{visibility:hidden}
+#castingMotion .motion-slide{position:absolute;inset:0;display:grid;place-items:center;min-width:0;padding:calc(72px + env(safe-area-inset-top)) 12px calc(72px + env(safe-area-inset-bottom));opacity:0;transform:translate3d(8%,0,0) rotateY(-1.5deg) scale(.99);filter:blur(.7px);transition:transform .69s cubic-bezier(.22,.61,.36,1),opacity .64s ease-in-out,filter .64s ease-in-out;pointer-events:none}
+#castingMotion .motion-slide.before{transform:translate3d(-8%,0,0) rotateY(1.5deg) scale(.99);filter:blur(.7px)}
+#castingMotion .motion-slide.active{opacity:1;transform:none;filter:none}
+#castingMotion .motion-shell{position:relative;display:grid;place-items:center;max-width:100%;max-height:100%}
+#castingMotion .motion-shell:after{content:"";position:absolute;inset:4% 4% -2%;background:#0008;filter:blur(45px);z-index:-1;border-radius:12px}
+#castingMotion.is-playing .motion-slide.active .motion-shell{animation:castingCardArrive .66s cubic-bezier(.22,.61,.36,1) both}
+@keyframes castingCardArrive{from{transform:translateY(8px) scale(.994)}to{transform:translateY(0) scale(1)}}
+#castingMotion .motion-slide img{display:block;width:auto;height:auto;max-width:min(94vw,1500px);max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));object-fit:contain;user-select:none;-webkit-user-drag:none}
+#castingMotion .motion-chrome{position:absolute;inset:0;z-index:1;pointer-events:none;font-size:10px;letter-spacing:.18em}
+#castingMotion .motion-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(17px + env(safe-area-inset-top)) 22px 12px;color:#aca69e}
+#castingMotion .motion-mark{font-family:Georgia,serif;font-size:26px;letter-spacing:-.07em;color:#f4f1ea}
+#castingMotion .motion-bottom{position:absolute;left:22px;bottom:calc(25px + env(safe-area-inset-bottom));color:#d8d0c5}
+#castingMotion .motion-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#fff2}
+#castingMotion .motion-progress span{display:block;width:33.3333%;height:100%;background:#f4f1ea;transform:translateX(0);transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+#castingMotion .motion-skip{position:absolute;right:22px;bottom:calc(19px + env(safe-area-inset-bottom));z-index:3;min-height:44px;border:1px solid #ffffff6e;background:#151515eb;color:#f4f1ea;padding:12px 16px;font-size:9px;letter-spacing:.16em;cursor:pointer}
+#castingMotion .motion-skip:focus-visible,.casting-page .motion-replay:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.casting-page .motion-replay{display:block;align-self:center;background:none;border:0;color:inherit;padding:3px 4px 6px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:700px){#castingMotion .motion-top{padding-left:14px;padding-right:14px}#castingMotion .motion-bottom{left:14px}#castingMotion .motion-skip{right:14px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){#castingMotion,#castingMotion *{transition:none!important;animation:none!important}}
+</style>
+</head><body class="casting-page">
+<div id="castingMotion" role="dialog" aria-modal="true" aria-label="Jaiden Ortiz casting introduction" aria-hidden="true" hidden>
+  <div class="motion-deck" aria-hidden="true">
+    <div class="motion-slide active"><div class="motion-shell"><img src="../assets/comp-front.jpg" alt="" fetchpriority="high"></div></div>
+    <div class="motion-slide"><div class="motion-shell"><img src="../assets/comp-back.jpg" alt=""></div></div>
+    <div class="motion-slide"><div class="motion-shell"><img src="../assets/comp-full.jpg" alt=""></div></div>
+  </div>
+  <div class="motion-chrome" aria-hidden="true">
+    <div class="motion-top"><span class="motion-mark">JO.</span><span>COMP CARD / CASTING</span></div>
+    <span class="motion-bottom motion-counter">01 / 03</span>
+    <div class="motion-progress"><span></span></div>
+  </div>
+  <div class="motion-intro" aria-hidden="true">
+    <div class="motion-intro-inner"><div class="motion-name">Jaiden<br>Ortiz.</div><div class="motion-sub">MODEL · CASTING EDITION</div></div>
+  </div>
+  <button type="button" class="motion-skip" aria-label="Skip casting introduction">SKIP INTRO →</button>
+</div>
+<header class="nav"><a class="mark" href="../index.html">JO<span>.</span></a><a class="toplink" href="../index.html#work">Full portfolio</a><a class="toplink" href="mailto:contact@jaidenortiz.com">Contact</a></header><div class="tap-message"><strong>CASTING ROOM</strong> / Swipe or tap the card to explore</div><section id="casting" class="casting"><div class="section-title"><div><span class="eyebrow">05 / CASTING</span><h2>The <span class="serif">card.</span></h2></div><a class="textlink" href="../index.html#work">Portfolio</a></div><div class="cast-layout"><div class="card-view"><img tabindex="0" id="cardImage" src="../assets/comp-front.jpg" alt="Original comp card front"><a class="comp-zoom" id="compZoom" href="../assets/comp-front.jpg" target="_blank">Open card image</a><button type="button" class="motion-replay" id="castingReplay">Play comp card</button><div class="card-controls"><button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button><button data-side="full" aria-pressed="false">Full</button></div></div><div class="cast-details"><span class="eyebrow">MODEL PROFILE / LA · NY</span><h3>Jaiden<br>Ortiz.</h3><div class="measurements"><div><span>Height</span><strong>5′11″ <small class="metric">/ 180 cm</small></strong></div><div><span>Chest</span><strong>37″ <small class="metric">/ 94 cm</small></strong></div><div><span>Waist</span><strong>30″ <small class="metric">/ 76 cm</small></strong></div><div><span>Inseam</span><strong>31″ <small class="metric">/ 79 cm</small></strong></div><div><span>Neck</span><strong>15″ <small class="metric">/ 38 cm</small></strong></div><div><span>Suit</span><strong>36R</strong></div><div><span>Shoe</span><strong>10.5 US</strong></div><div><span>Hair</span><strong>Brown</strong></div><div><span>Eyes</span><strong>Dark brown</strong></div></div><a class="cast-action" href="../assets/comp-full.jpg" download="Jaiden-Ortiz-Comp-Card.jpg">Download comp card <span>↓</span></a><a class="cast-action secondary" href="mailto:contact@jaidenortiz.com">Booking inquiry </a><div class="cast-agent"><a href="tel:+17186077079">Call</a> · <a href="https://www.instagram.com/jaidenn_n/">Instagram</a></div></div></div><div class="casting-digitals"><span class="eyebrow">CURRENT DIGITALS</span><div><a href="../assets/53.webp"><img src="../assets/53.webp" alt="Clothed digital" loading="lazy"></a><a href="../assets/54.webp"><img src="../assets/54.webp" alt="Front-facing digital" loading="lazy"></a></div></div></section><footer><div class="footer-bottom"><a href="../index.html">Home</a><a href="https://www.instagram.com/jaidenn_n/">Instagram</a><a href="mailto:contact@jaidenortiz.com">Email</a></div></footer><script>
+(() => {
+  'use strict';
+  const sides = ['front', 'back', 'full'];
+  const photo = document.getElementById('cardImage');
+  const zoom = document.getElementById('compZoom');
+  const buttons = Array.from(document.querySelectorAll('[data-side]'));
+  const motion = document.getElementById('castingMotion');
+  const intro = motion.querySelector('.motion-intro');
+  const slides = Array.from(motion.querySelectorAll('.motion-slide'));
+  const slideImages = slides.map(slide => slide.querySelector('img'));
+  const counter = motion.querySelector('.motion-counter');
+  const progress = motion.querySelector('.motion-progress span');
+  const skip = motion.querySelector('.motion-skip');
+  const replay = document.getElementById('castingReplay');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const nfcEntry = /^\/tap\/?(?:index\.html)?$/.test(location.pathname) || new URLSearchParams(location.search).get('entry') === 'tap';
+
+  let current = 0;
+  let photoAnimation;
+  let startedTouch = 0;
+  let moved = false;
+
+  function show(i, animate = true) {
+    const next = (i + sides.length) % sides.length;
+    const previous = current;
+    const direction = next === (previous + 1) % sides.length ? 1 : -1;
+    current = next;
+    if (photoAnimation) photoAnimation.cancel();
+    photo.src = '../assets/comp-' + sides[current] + '.jpg';
+    photo.alt = 'Original comp card ' + sides[current];
+    zoom.href = photo.src;
+    buttons.forEach((button, j) => button.setAttribute('aria-pressed', String(j === current)));
+    if (animate && next !== previous && !reduceMotion.matches && typeof photo.animate === 'function') {
+      photoAnimation = photo.animate(
+        [{ opacity: .35, transform: 'translateX(' + (direction * 3) + '%) scale(.994)' }, { opacity: 1, transform: 'translateX(0) scale(1)' }],
+        { duration: 480, easing: 'cubic-bezier(.22,.61,.36,1)' }
+      );
+    }
+  }
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  photo.addEventListener('touchstart', e => { startedTouch = e.changedTouches[0].clientX; moved = false; }, { passive: true });
+  photo.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startedTouch;
+    if (Math.abs(dx) > 45) { moved = true; show(current + (dx < 0 ? 1 : -1)); }
+  }, { passive: true });
+  photo.addEventListener('click', () => { if (!moved) show(current + 1); moved = false; });
+  photo.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); show(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1); }
+  });
+
+  // Same reveal beats as the approved October 2.83-second sequence.
+  let timers = [];
+  let generation = 0;
+  let playing = false;
+  let fullReveal = false;
+  let returnFocus = null;
+  let underlying = [];
+
+  function clearTimers() {
+    timers.forEach(clearTimeout);
+    timers = [];
+  }
+  function queue(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  function showMotionCard(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('active', i === index);
+      slide.classList.toggle('before', i < index);
+    });
+    counter.textContent = '0' + (index + 1) + ' / 03';
+    progress.style.transform = 'translateX(' + (index * 100) + '%)';
+  }
+
+  function preload() {
+    return Promise.all(slideImages.map(img => {
+      if (img.complete) return Promise.resolve();
+      if (typeof img.decode === 'function') return img.decode().catch(() => {});
+      return new Promise(resolve => {
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }));
+  }
+
+  function hideMotion(immediately = false) {
+    if (!playing) return;
+    playing = false;
+    generation++;
+    clearTimers();
+    if (fullReveal) show(2, false);
+    if (!immediately) motion.classList.add('casting-motion-exit');
+    const finish = () => {
+      motion.hidden = true;
+      motion.classList.remove('is-playing', 'is-nfc', 'casting-motion-exit');
+      motion.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('casting-motion-active');
+      underlying.forEach(([el, wasInert]) => { el.inert = wasInert; });
+      underlying = [];
+      if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
+      returnFocus = null;
+    };
+    if (immediately || reduceMotion.matches) finish();
+    else queue(finish, 340);
+  }
+
+  function startMotion(full, fromReplay = false) {
+    if (playing || !motion.hidden) return;
+    fullReveal = full;
+    if (reduceMotion.matches || document.hidden) {
+      if (full) show(2, false);
+      return;
+    }
+    returnFocus = fromReplay ? replay : null;
+    playing = true;
+    const token = ++generation;
+    clearTimers();
+    showMotionCard(0);
+    intro.classList.remove('is-done');
+    motion.classList.remove('casting-motion-exit');
+    motion.classList.toggle('is-nfc', full);
+    motion.hidden = false;
+    motion.setAttribute('aria-hidden', 'false');
+    motion.classList.add('is-playing');
+    document.body.classList.add('casting-motion-active');
+    underlying = Array.from(document.body.children)
+      .filter(el => el !== motion && el.tagName !== 'SCRIPT')
+      .map(el => [el, el.inert]);
+    underlying.forEach(([el]) => { el.inert = true; });
+    skip.focus({ preventScroll: true });
+    if (!full) {
+      queue(() => hideMotion(), 1050);
+      return;
+    }
+    // Preload before the first card appears; never trap the visitor on slow media.
+    Promise.race([preload(), new Promise(resolve => queue(resolve, 1200))]).then(() => {
+      if (!playing || token !== generation) return;
+      queue(() => intro.classList.add('is-done'), 650);
+      queue(() => showMotionCard(1), 1320);
+      queue(() => showMotionCard(2), 2110);
+      queue(() => hideMotion(), 2830);
+    });
+  }
+
+  motion.addEventListener('click', () => hideMotion());
+  skip.addEventListener('click', e => { e.stopPropagation(); hideMotion(); });
+  replay.addEventListener('click', () => startMotion(true, true));
+  document.addEventListener('keydown', e => {
+    if (!playing) return;
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault(); e.stopImmediatePropagation(); hideMotion();
+    } else if (e.key === 'Tab') {
+      e.preventDefault(); skip.focus({ preventScroll: true });
+    }
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hideMotion(true); });
+  if (typeof reduceMotion.addEventListener === 'function') reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) hideMotion(true); });
+
+  if (location.hash === '#full') show(2, false);
+  else startMotion(nfcEntry);
+})();
+</script></body></html>
